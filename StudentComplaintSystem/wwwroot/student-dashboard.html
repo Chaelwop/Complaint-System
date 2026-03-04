@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Complaint System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="Image/Icon2.png">
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-image: url("Image/LoginBackground.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        position: center;
+    }
+
+    .top-buttons {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+
+    .top-buttons button {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        background-color: #dc3545;
+        color: white;
+        transition: background-color 0.3s;
+    }
+
+    .top-buttons button:hover {
+        background-color: #c82333;
+    }
+
+    .top-buttons button {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        background-color: #FF474C;
+        color: white;
+        transition: background-color 0.3s;
+    }
+
+    .top-buttons button:hover {
+        background-color: #e03a3f;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 100px auto 100px auto;
+        background: transparent;
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        color: white;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        position: flex;
+    }
+
+    h1, h2 {
+        text-align: center;
+        color: #ffffff;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    input, textarea {
+        width: 96%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: none;
+        font-size: 1em;
+    }
+
+    .btn-submit {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: #28a745;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        background-color: #218838;
+    }
+
+    .thanks {
+        text-align: center;
+        margin-top: 20px;
+        display: none;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<!-- Top Buttons -->
+<div class="top-buttons">
+    <button id="submitAnother" style="display:none;">Submit Another</button>
+    <button id="logout">Log Out</button>
+</div>
+
+<div class="container">
+    <h1 style="font-family: 'Times New Roman', Times, serif;">Student Complaint System</h1>
+
+    <form id="complaintForm">
+        <div class="form-group">
+            <label for="studentName">Name:</label>
+            <input type="text" id="studentName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="studentId">Student ID:</label>
+            <input type="text" id="studentId" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Complaint:</label>
+            <textarea id="description" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn-submit">Submit Complaint</button>
+    </form>
+
+    <div class="thanks" id="thanksMessage">
+        <h2>Complaint Submitted!</h2>
+        <p>Your complaint has been successfully sent to the administration.</p>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("complaintForm");
+const thanks = document.getElementById("thanksMessage");
+const submitAnotherBtn = document.getElementById("submitAnother");
+const logoutBtn = document.getElementById("logout");
+
+// Submit complaint
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+    const newComplaint = {
+        id: complaints.length + 1,
+        name: document.getElementById("studentName").value,
+        studentId: document.getElementById("studentId").value,
+        description: document.getElementById("description").value,
+        date: new Date().toLocaleString()
+    };
+
+    complaints.push(newComplaint);
+    localStorage.setItem("complaints", JSON.stringify(complaints));
+
+    form.style.display = "none";
+    thanks.style.display = "block";
+    submitAnotherBtn.style.display = "inline-block";
+});
+
+// Submit Another button
+submitAnotherBtn.addEventListener("click", function() {
+    form.reset();
+    form.style.display = "block";
+    thanks.style.display = "none";
+    submitAnotherBtn.style.display = "none";
+});
+
+// Log Out button
+logoutBtn.addEventListener("click", function() {
+    localStorage.removeItem("user"); // remove user login info
+    window.location.href = "login.html"; // redirect to login page
+});
+</script>
+
+</body>
+</html>

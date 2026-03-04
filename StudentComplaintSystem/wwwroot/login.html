@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Complaint System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="Image/Icon2.png" type="image/Icon2.png">
+    <style>
+             /* Login Page Specific Styles */
+        body {
+            margin: 0;
+            height: 100vh;
+            background-image: url("Image/LoginBackground.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            
+             /* Center the login form */
+        }
+        .login-container {
+            width: 400px;
+            padding: 35px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            color: black;
+            margin-top: 80px;
+            margin-bottom: 40px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            color: #dc3545;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+        }
+        .demo-creds {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #666;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+        
+            /* Register Button */
+        }
+            .Register {
+                margin-top: 10px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1 style="font-family: 'Times New Roman', Times, serif;">Login</h1>
+            <p style="font-family: 'Times New Roman', Times, serif;">Access the Complaint System</p>
+        </div>
+        
+        <div id="errorMessage" class="error-message">Invalid username or password</div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" required>
+            </div>
+            <button type="submit" class="btn-submit">Login</button>
+        </form>
+        <div class="Register">
+            <button class="btn-submit" onclick="window.location.href='register.html'">Register</button>
+        </div>
+
+        <div class="demo-creds">
+            <strong>Demo Accounts:</strong><br>
+            <b>USERNAME:</b> admin <br>
+            <b>PASSWORD:</b> admin123<br>
+            <b>*REGISTER A NEW ACCOUNT TO TEST STUDENT ROLE</b>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const errorMsg = document.getElementById('errorMessage');
+
+        errorMsg.style.display = "none";
+
+        // HARDCODED ADMIN
+        if (username === "admin" && password === "admin123") {
+            localStorage.setItem("user", JSON.stringify({
+                username: "admin",
+                role: "Admin"
+            }));
+            window.location.href = "admin-dashboard.html";
+            return;
+        }
+
+        // CHECK REGISTERED USERS
+        const users = JSON.parse(localStorage.getItem("users")) || [];
+
+        const foundUser = users.find(user => 
+            user.username === username && user.password === password
+        );
+
+        if (foundUser) {
+            localStorage.setItem("user", JSON.stringify(foundUser));
+            window.location.href = "student-dashboard.html";
+        } else {
+            errorMsg.style.display = "block";
+        }
+    });
+    </script>
+</body>
+</html>

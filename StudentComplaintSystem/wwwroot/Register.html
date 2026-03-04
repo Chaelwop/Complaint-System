@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Student Complaint System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="icon" href="Image/Icon2.png">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background-image: url("Image/LoginBackground.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .register-container {
+            width: 400px;
+            padding: 35px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            color: black;
+            margin-top: 95px;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .register-header h1 {
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            background-color: #4CAF50;
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: #4CAF50;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0056b3;
+        }
+
+        .error-message {
+            text-align: center;
+            color: #ff4d4d;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .success-message {
+            text-align: center;
+            color: #4CAF50;
+            display: none;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Create Account</h1>
+            <p>Register to access the Complaint System</p>
+        </div>
+
+        <div id="errorMessage" class="error-message">Registration failed</div>
+        <div id="successMessage" class="success-message">Registration successful!</div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label><b>Username:</b></label>
+                <input type="text" id="newUsername" required>
+            </div>
+
+            <div class="form-group">
+                <label><b>Password:</b></label>
+                <input type="password" id="newPassword" required>
+            </div>
+
+            <div class="form-group">
+                <label><b>Confirm Password:</b></label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Register</button>
+            <button type="back to login" class="btn-submit btn-secondary" onclick="window.location.href='login.html'">Back to Login</button>
+        </form>
+    </div>
+
+    <script>
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('newUsername').value;
+    const password = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const errorMsg = document.getElementById('errorMessage');
+    const successMsg = document.getElementById('successMessage');
+
+    errorMsg.style.display = "none";
+    successMsg.style.display = "none";
+
+    if (password !== confirmPassword) {
+        errorMsg.textContent = "Passwords do not match";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    // Get existing users
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Check if username already exists
+    const existingUser = users.find(user => user.username === username);
+    if (existingUser) {
+        errorMsg.textContent = "Username already exists";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    // Add new user (default role = Student)
+    users.push({
+        username: username,
+        password: password,
+        role: "Student"
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    successMsg.style.display = "block";
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+});
+</script>
+
+</body>
+</html>
